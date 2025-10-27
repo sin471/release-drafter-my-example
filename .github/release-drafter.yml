@@ -1,0 +1,20 @@
+# .github/workflows/release-drafter.ymlのコンフィグファイル
+categories:
+  - title: 'All :fire:'
+    label: 'all'
+  - title: 'Staff :zombie:'
+    label: 'staff'
+  - title: 'Shop :department_store:'
+    label: 'shop'
+  - title: 'TPL :truck:'
+    label: 'tpl'
+  - title: 'Bug Fixes :bug:'
+    label: 'bug'
+  - title: 'Others :pizza:'
+    label: 'other'
+exclude-labels:
+  - 'exclude from release'
+template: |
+  ## 今月の変更点
+
+  $CHANGES

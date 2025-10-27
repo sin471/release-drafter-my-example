@@ -1,0 +1,31 @@
+# GitHubのリリースノートを自動生成する
+# 参考：https://www.wantedly.com/companies/company_5381786/post_articles/458418
+name: Release Drafter
+
+on:
+  workflow_dispatch: #手動実行するための記述(テスト用)
+  schedule:
+    - cron: '0 0 1 * *'  # 毎月1日の0時(UTC)に実行(日本時間の朝9時)
+permissions:
+  contents: read
+
+jobs:
+  update_release_draft:
+    permissions:
+      contents: write
+      pull-requests: write
+    runs-on: ubuntu-latest
+    steps:
+      - name: Generate CalVer version
+        id: calver
+        run: |
+          export VERSION="v$(date "+%Y%m%d%H%M%S")"
+          echo "version=${VERSION}" >> $GITHUB_OUTPUT
+      - uses: release-drafter/release-drafter@v5
+        with:
+          tag: ${{ steps.calver.outputs.version }}
+          name: ${{ steps.calver.outputs.version }}
+          version: ${{ steps.calver.outputs.version }}
+          publish: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
